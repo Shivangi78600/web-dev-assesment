@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shivangi · Web Developer Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Colours and fonts (dark theme) ===== */
+    :root {
+      --bg: #121826;
+      --surface: #1B2436;
+      --ink: #EAF0FA;
+      --muted: #9BA9BF;
+      --line: #2C3951;
+      --margin: #7A5530;
+      --border: #7A6B25;
+      --padding: #3F6B34;
+      --content: #2C5391;
+      --accent: #7FA6FF;
+      --on-accent: #10213F;
+      --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+      --body: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* ===== Base styles ===== */
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 1.0625rem/1.6 var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .wrap {
+      width: min(1120px, 100% - 2.5rem);
+      margin-inline: auto;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--display);
+      line-height: 1.02;
+      margin: 0;
+      letter-spacing: -.02em;
+    }
+
+    /* ===== Header and navigation ===== */
+    header {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 5;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .8rem 0;
+    }
+
+    .logo {
+      font: 800 1.2rem var(--display);
+      text-decoration: none;
+      letter-spacing: -.02em;
+    }
+    .logo span { color: var(--accent); }
+
+    nav { display: flex; gap: .25rem; flex-wrap: wrap; }
+
+    nav a {
+      text-decoration: none;
+      padding: .4rem .8rem;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: .95rem;
+      color: var(--muted);
+    }
+    nav a:hover { background: var(--surface); color: var(--ink); }
+
+    /* ===== Hero section ===== */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 3rem;
+      align-items: center;
+      padding: 4.5rem 0 5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.6rem, 12vw, 8.5rem);
+      font-weight: 800;
+      letter-spacing: -.035em;
+      line-height: .95;
+    }
+
+    .hero h1 mark {
+      color: inherit;
+      background: linear-gradient(transparent 55%, var(--border) 55%);
+      padding: 0 .06em;
+      margin-left: -.06em;
+    }
+
+    .hi {
+      margin: 0 0 .6rem;
+      font-size: 1.25rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .role {
+      margin: .9rem 0 0;
+      font: 600 1.5rem/1.2 var(--display);
+      letter-spacing: -.01em;
+    }
+
+    .hero p.lead {
+      font-size: 1.25rem;
+      color: var(--muted);
+      max-width: 34ch;
+      margin: 1.5rem 0 2rem;
+    }
+
+    /* ===== Buttons ===== */
+    .btns { display: flex; gap: .75rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 600;
+      padding: .85rem 1.4rem;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+    }
+
+    /* ===== CSS box model illustration ===== */
+    .bm {
+      position: relative;
+      font: 500 .8rem var(--body);
+      color: #18212F;
+    }
+
+    .bm .layer {
+      position: relative;
+      border: 2px dashed rgba(24, 33, 47, .45);
+      padding: 2rem;
+    }
+
+    .bm .layer::before {
+      content: attr(data-name);
+      position: absolute;
+      top: .5rem;
+      left: .8rem;
+      font-weight: 600;
+    }
+
+    .bm .margin  { background: var(--margin); border-radius: 22px; }
+
+    .bm .borderl {
+      background: var(--border);
+      border-style: solid;
+      border-width: 3px;
+      border-color: #18212F;
+      border-radius: 16px;
+    }
+
+    .bm .padding { background: var(--padding); border-radius: 10px; }
+
+    .bm .content {
+      background: var(--content);
+      border-radius: 6px;
+      padding: 1.6rem 1.2rem;
+      text-align: center;
+      color: #0E1726;
+    }
+
+    .bm .layer:hover { filter: saturate(1.35) brightness(1.04); }
+
+    .bm .content b {
+      display: block;
+      font: 800 1.7rem/1.1 var(--display);
+      margin-bottom: .4rem;
+    }
+    .bm .content span { font-size: .95rem; }
+
+    .bm .tag { margin-top: .9rem; color: var(--muted); font-size: .85rem; }
+
+    .dim {
+      position: absolute;
+      right: .9rem;
+      bottom: .5rem;
+      font-size: .75rem;
+      opacity: .75;
+    }
+
+    /* ===== Section headings ===== */
+    section { padding: 4.5rem 0; }
+
+    .head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .head h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 800; }
+    .head p  { margin: 0; max-width: 42ch; color: var(--muted); }
+
+    /* ===== Project cards ===== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1rem;
+    }
+
+    .card {
+      position: relative;
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 260px;
+      color: #F3F6FC;
+      text-decoration: none;
+    }
+    .card:hover { box-shadow: 6px 6px 0 var(--ink); }
+
+    .card h3 { font-size: 1.9rem; font-weight: 800; }
+    .card p  { margin: .6rem 0 0; max-width: 36ch; }
+
+    .card .stack {
+      display: flex;
+      gap: .4rem;
+      flex-wrap: wrap;
+      margin-top: 1.2rem;
+    }
+
+    .card .stack span {
+      background: rgba(255, 255, 255, .55);
+      border: 1px solid rgba(24, 33, 47, .5);
+      padding: .15rem .6rem;
+      border-radius: 6px;
+      font-size: .82rem;
+      font-weight: 500;
+    }
+
+    /* Card sizes and colours */
+    .c1 { grid-column: span 4; background: var(--content); }
+    .c2 { grid-column: span 2; background: var(--border); }
+    .c6 { grid-column: span 6; background: var(--border); }
+
+    /* Small shapes on the first card */
+    .mini { display: flex; gap: 6px; margin-bottom: 1rem; }
+    .mini i {
+      width: 44px;
+      height: 44px;
+      border: 2px solid currentColor;
+      border-radius: 8px;
+      opacity: .8;
+    }
+    .mini i:nth-child(2) { border-radius: 50%; }
+    .mini i:nth-child(3) { transform: rotate(45deg) scale(.8); }
+
+    /* ===== Achievements ===== */
+    .ach {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: .9rem;
+    }
+
+    .ach li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 12px solid var(--content);
+      border-radius: 14px;
+      padding: 1.1rem 1.4rem;
+    }
+    .ach li:nth-child(2) { border-left-color: var(--padding); }
+
+    .ach b {
+      font: 800 1.3rem var(--display);
+      letter-spacing: -.01em;
+      display: block;
+    }
+    .ach span { color: var(--muted); }
+    .ach time { font-weight: 600; color: var(--accent); }
+
+    /* ===== Skills and About ===== */
+    .skills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.6rem;
+    }
+    .panel h3 { font-size: 1.4rem; margin-bottom: 1rem; }
+
+    .rows {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .92rem;
+    }
+
+    .rows li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .55rem 0;
+      border-bottom: 1px dashed var(--line);
+    }
+    .rows li:last-child { border: 0; }
+
+    .rows em {
+      font-style: normal;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .about p { margin: 0 0 1rem; max-width: 56ch; }
+    .about p:last-child { margin: 0; }
+
+    /* ===== Contact ===== */
+    .contact {
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 28px;
+      padding: clamp(2rem, 6vw, 4.5rem);
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .contact h2 {
+      font-size: clamp(2.2rem, 6vw, 4.4rem);
+      font-weight: 800;
+      max-width: 14ch;
+    }
+
+    .contact p { margin: 0; max-width: 44ch; opacity: .8; }
+
+    .contact .btn { border-color: var(--bg); color: var(--bg); }
+    .contact .btn.primary { background: var(--bg); color: var(--ink); }
+
+    /* ===== Footer ===== */
+    footer {
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+      font-size: .9rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ===== Tablet ===== */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 3rem; gap: 2.5rem; }
+      .skills { grid-template-columns: 1fr; }
+      .c1, .c2, .c6 { grid-column: span 6; }
+      .card { min-height: 230px; }
+    }
+
+    /* ===== Phone ===== */
+    @media (max-width: 560px) {
+      .wrap { width: min(1120px, 100% - 2rem); }
+
+      .bar { flex-wrap: wrap; row-gap: .4rem; }
+
+      nav {
+        order: 3;
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin-inline: -.25rem;
+      }
+      nav::-webkit-scrollbar { display: none; }
+      nav a { white-space: nowrap; }
+
+      .c1, .c2, .c6 { grid-column: span 6; }
+      .card { min-height: 0; padding: 1.3rem; }
+      .card h3 { font-size: 1.5rem; }
+
+      .btns .btn { flex: 1 1 100%; text-align: center; }
+
+      .hero { padding: 2rem 0 3rem; }
+      .hero p.lead { font-size: 1.1rem; }
+
+      .head { margin-bottom: 1.6rem; }
+      .ach li { padding: 1rem; }
+      .contact { border-radius: 20px; }
+      .bm .layer { padding: 1.4rem; }
+      section { padding: 3.2rem 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== Header ===== -->
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="#top">shivangi<span>.</span>dev</a>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== Hero ===== -->
+    <div class="wrap hero">
+      <div>
+        <p class="hi">Hello, I’m</p>
+        <h1><mark>Shivangi</mark></h1>
+        <p class="role">Web developer and maker</p>
+        <p class="lead">I build responsive websites with HTML, CSS and JavaScript, and Arduino and IoT projects at Airscript Makers Lab. I enjoy connecting hardware to the web.</p>
+        <div class="btns">
+          <a class="btn primary" href="#work">See my projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <!-- Box model illustration -->
+      <div class="bm" aria-label="Box model illustration. Hover over each layer.">
+        <div class="layer margin" data-name="margin">
+          <div class="layer borderl" data-name="border">
+            <div class="layer padding" data-name="padding">
+              <div class="layer content" data-name="content">
+                <b>How I build</b>
+                <span>Structure first, then spacing, then style.</span>
+                <div class="dim">640 × 360</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tag">Hover a layer to explore the CSS box model.</div>
+      </div>
+    </div>
+
+    <!-- ===== Selected work ===== -->
+    <section id="work">
+      <div class="wrap">
+        <div class="head">
+          <h2>Selected work</h2>
+          <p>Hardware projects from Airscript Makers Lab, plus websites built with HTML, CSS and JavaScript.</p>
+        </div>
+
+        <div class="grid">
+          <a class="card c1" href="#">
+            <div>
+              <div class="mini" aria-hidden="true"><i></i><i></i><i></i></div>
+              <h3>Street Monitoring System</h3>
+              <p>An IoT project that tracks street conditions with sensors and sends live readings to a web dashboard.</p>
+            </div>
+            <div class="stack"><span>IoT</span><span>Sensors</span><span>Live dashboard</span></div>
+          </a>
+
+          <a class="card c2" href="#">
+            <div>
+              <h3>Arduino Uno Project</h3>
+              <p>Built at Airscript Makers Lab with sensors and LEDs wired to an Arduino Uno.</p>
+            </div>
+            <div class="stack"><span>Arduino Uno</span><span>C++</span></div>
+          </a>
+
+          <a class="card c6" href="#">
+            <div>
+              <h3>Weather Now</h3>
+              <p>Search a city and see today’s forecast.</p>
+            </div>
+            <div class="stack"><span>API</span><span>Flexbox</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Achievements ===== -->
+    <section id="achievements">
+      <div class="wrap">
+        <div class="head">
+          <h2>Achievements</h2>
+          <p>Milestones from my lab work, coursework and competitions.</p>
+        </div>
+
+        <ul class="ach">
+          <li>
+            <div>
+              <b>Finalist, College Tech Fest Web Design Contest</b>
+              <span>Presented a responsive café website to a panel of judges.</span>
+            </div>
+            <time>2026</time>
+          </li>
+          <li>
+            <div>
+              <b>Web Development course certificate</b>
+              <span>Completed projects in HTML, CSS, responsive design and JavaScript.</span>
+            </div>
+            <time>2025</time>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Skills and About ===== -->
+    <section id="skills">
+      <div class="wrap skills">
+        <div class="panel">
+          <h3>Computed skills</h3>
+          <ul class="rows">
+            <li>html<em>semantic, accessible</em></li>
+            <li>css<em>grid, flexbox, variables</em></li>
+            <li>responsive<em>mobile first</em></li>
+            <li>javascript<em>DOM, fetch, events</em></li>
+            <li>tools<em>Git, VS Code, DevTools</em></li>
+            <li>hardware<em>Arduino Uno, IoT, sensors</em></li>
+          </ul>
+        </div>
+
+        <div class="panel about" id="about">
+          <h3>About me</h3>
+          <p>I’m a web development student who likes the moment a messy layout finally clicks into place. I start with content, then structure, then style.</p>
+          <p>At Airscript Makers Lab I build Arduino and IoT projects, then connect them to web pages that show the data. I’m now learning JavaScript frameworks and looking for an internship where I can ship real features.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <h2>Have a site in mind? Let’s build it.</h2>
+          <p>Send me a short note about your idea. I reply within two days.</p>
+          <div class="btns">
+            <a class="btn primary" href="mailto:2601730011@krmu.edu.in">Email me</a>
+            <a class="btn" href="https://github.com/dashboard" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="wrap">
+    <span>© 2026 Shivangi</span>
+    <span>Built with HTML and CSS</span>
+  </footer>
+
+</body>
+</html>
