@@ -5,13 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Shivangi · Web Developer Portfolio</title>
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
-    /* ===== Colours and fonts (dark theme) ===== */
+   
     :root {
       --bg: #121826;
       --surface: #1B2436;
@@ -31,7 +30,6 @@
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    /* ===== Base styles ===== */
     html { scroll-padding-top: env(safe-area-inset-top, 0px); }
     *, *::before, *::after { box-sizing: border-box; }
 
@@ -63,7 +61,6 @@
       letter-spacing: -.02em;
     }
 
-    /* ===== Header and navigation ===== */
     header {
       position: sticky;
       top: env(safe-area-inset-top, 0px);
@@ -100,7 +97,6 @@
     }
     nav a:hover { background: var(--surface); color: var(--ink); }
 
-    /* ===== Hero section ===== */
     .hero {
       display: grid;
       grid-template-columns: 1.05fr .95fr;
@@ -129,7 +125,6 @@
       color: var(--muted);
       font-weight: 500;
     }
-
     .role {
       margin: .9rem 0 0;
       font: 600 1.5rem/1.2 var(--display);
@@ -143,7 +138,6 @@
       margin: 1.5rem 0 2rem;
     }
 
-    /* ===== Buttons ===== */
     .btns { display: flex; gap: .75rem; flex-wrap: wrap; }
 
     .btn {
@@ -161,7 +155,6 @@
       color: var(--on-accent);
     }
 
-    /* ===== CSS box model illustration ===== */
     .bm {
       position: relative;
       font: 500 .8rem var(--body);
@@ -221,7 +214,6 @@
       opacity: .75;
     }
 
-    /* ===== Section headings ===== */
     section { padding: 4.5rem 0; }
 
     .head {
@@ -236,7 +228,7 @@
     .head h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 800; }
     .head p  { margin: 0; max-width: 42ch; color: var(--muted); }
 
-    /* ===== Project cards ===== */
+  
     .grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -276,12 +268,10 @@
       font-weight: 500;
     }
 
-    /* Card sizes and colours */
     .c1 { grid-column: span 4; background: var(--content); }
     .c2 { grid-column: span 2; background: var(--border); }
     .c6 { grid-column: span 6; background: var(--border); }
 
-    /* Small shapes on the first card */
     .mini { display: flex; gap: 6px; margin-bottom: 1rem; }
     .mini i {
       width: 44px;
@@ -293,7 +283,6 @@
     .mini i:nth-child(2) { border-radius: 50%; }
     .mini i:nth-child(3) { transform: rotate(45deg) scale(.8); }
 
-    /* ===== Achievements ===== */
     .ach {
       list-style: none;
       margin: 0;
@@ -324,7 +313,7 @@
     .ach span { color: var(--muted); }
     .ach time { font-weight: 600; color: var(--accent); }
 
-    /* ===== Skills and About ===== */
+
     .skills {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -365,7 +354,6 @@
     .about p { margin: 0 0 1rem; max-width: 56ch; }
     .about p:last-child { margin: 0; }
 
-    /* ===== Contact ===== */
     .contact {
       background: var(--ink);
       color: var(--bg);
@@ -386,7 +374,6 @@
     .contact .btn { border-color: var(--bg); color: var(--bg); }
     .contact .btn.primary { background: var(--bg); color: var(--ink); }
 
-    /* ===== Footer ===== */
     footer {
       padding: 2rem 0 3rem;
       color: var(--muted);
@@ -397,7 +384,6 @@
       flex-wrap: wrap;
     }
 
-    /* ===== Tablet ===== */
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; padding-top: 3rem; gap: 2.5rem; }
       .skills { grid-template-columns: 1fr; }
@@ -405,7 +391,7 @@
       .card { min-height: 230px; }
     }
 
-    /* ===== Phone ===== */
+  
     @media (max-width: 560px) {
       .wrap { width: min(1120px, 100% - 2rem); }
 
@@ -442,7 +428,6 @@
 
 <body>
 
-  <!-- ===== Header ===== -->
   <header>
     <div class="wrap bar">
       <a class="logo" href="#top">shivangi<span>.</span>dev</a>
@@ -458,7 +443,7 @@
 
   <main id="top">
 
-    <!-- ===== Hero ===== -->
+
     <div class="wrap hero">
       <div>
         <p class="hi">Hello, I’m</p>
@@ -471,7 +456,7 @@
         </div>
       </div>
 
-      <!-- Box model illustration -->
+   
       <div class="bm" aria-label="Box model illustration. Hover over each layer.">
         <div class="layer margin" data-name="margin">
           <div class="layer borderl" data-name="border">
@@ -552,7 +537,7 @@
       </div>
     </section>
 
-    <!-- ===== Skills and About ===== -->
+ 
     <section id="skills">
       <div class="wrap skills">
         <div class="panel">
@@ -575,7 +560,7 @@
       </div>
     </section>
 
-    <!-- ===== Contact ===== -->
+  
     <section id="contact">
       <div class="wrap">
         <div class="contact">
@@ -592,7 +577,6 @@
 
   </main>
 
-  <!-- ===== Footer ===== -->
   <footer class="wrap">
     <span>© 2026 Shivangi</span>
     <span>Built with HTML and CSS</span>
